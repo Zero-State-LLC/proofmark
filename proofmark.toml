@@ -1,0 +1,8 @@
+[proofmark]
+include = ["src", "tests"]
+exclude = ["tests/fixtures/**"]
+
+[rules]
+PM005 = "warning"
+PM007 = "warning"
+PM009 = "warning"
