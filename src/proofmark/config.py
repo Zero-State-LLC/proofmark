@@ -148,6 +148,12 @@ def _table_from_toml(parsed: object) -> ParsedTable:
     table.languages = _bool_map(raw_table, "languages")
     table.rules = _str_map(raw_table, "rules")
     table.severities = _str_map(raw_table, "severities")
+    if raw_table is not parsed:
+        outer_rules = _str_map(parsed, "rules")
+        if outer_rules is not None:
+            if table.rules is not None or table.severities is not None:
+                raise ValueError("use either top-level [rules] or rules inside [proofmark], not both")
+            table.rules = outer_rules
     fail_value = _lookup(raw_table, "fail_on_warning")
     if isinstance(fail_value, bool):
         table.fail_on_warning = fail_value
